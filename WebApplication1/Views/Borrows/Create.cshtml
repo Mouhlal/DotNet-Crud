@@ -1,0 +1,26 @@
+@model WebApplication1.Models.Borrow
+@{
+    ViewData["Title"] = "Emprunter le livre";
+}
+
+<h1>Emprunter</h1>
+
+@if (ViewData["BookTitle"] != null)
+{
+    <p><strong>Livre:</strong> @ViewData["BookTitle"]</p>
+}
+
+<form asp-action="Create" method="post">
+    <input type="hidden" asp-for="BookId" />
+    <div class="mb-3">
+        <label asp-for="BorrowerName" class="form-label"></label>
+        <input asp-for="BorrowerName" class="form-control" />
+        <span asp-validation-for="BorrowerName" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Emprunter</button>
+    <a asp-controller="Books" asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

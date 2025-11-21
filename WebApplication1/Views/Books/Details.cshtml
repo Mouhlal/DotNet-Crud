@@ -1,0 +1,16 @@
+@model WebApplication1.Models.Book
+@{
+    ViewData["Title"] = "Détails du livre";
+}
+
+<h1>Détails</h1>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <h6 class="card-subtitle mb-2 text-muted">@Model.Author</h6>
+        <p class="card-text"><strong>ISBN:</strong> @Model.ISBN</p>
+        <p class="card-text"><strong>Année:</strong> @Model.Year</p>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+        <a asp-action="Index" class="btn btn-secondary">Retour</a>
+    </div>
+</div>

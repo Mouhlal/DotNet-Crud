@@ -1,0 +1,17 @@
+@model WebApplication1.Models.Category
+@{
+    ViewData["Title"] = "Supprimer la catégorie";
+}
+
+<h1>Supprimer</h1>
+
+<div class="alert alert-danger">
+    <p>Voulez-vous vraiment supprimer cette catégorie ?</p>
+    <h5>@Model.Name</h5>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

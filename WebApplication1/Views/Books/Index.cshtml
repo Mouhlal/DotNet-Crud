@@ -1,0 +1,53 @@
+@model IEnumerable<WebApplication1.Models.Book>
+@{
+    ViewData["Title"] = "Liste des livres";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Livres</h1>
+    <a class="btn btn-primary" asp-controller="Books" asp-action="Create">Créer un livre</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+                    <th>Titre</th>
+                    <th>Auteur</th>
+                    <th>Catégorie</th>
+                    <th>ISBN</th>
+                    <th>Année</th>
+                    <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Author</td>
+            <td>@item.Category?.Name</td>
+            <td>@item.ISBN</td>
+            <td>@item.Year</td>
+            <td>
+                <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@item.Id">Détails</a>
+                <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.Id">Modifier</a>
+                <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                @{
+                    var active = ViewData["ActiveBorrows"] as System.Collections.Generic.HashSet<int>;
+                    if (active != null && active.Contains(item.Id))
+                    {
+                        <form asp-controller="Borrows" asp-action="Return" method="post" style="display:inline-block; margin-left:6px;">
+                            <input type="hidden" name="bookId" value="@item.Id" />
+                            <button type="submit" class="btn btn-sm btn-success">Retour</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-sm btn-primary" asp-controller="Borrows" asp-action="Create" asp-route-bookId="@item.Id" style="margin-left:6px;">Emprunter</a>
+                    }
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
